@@ -1,0 +1,31 @@
+<!-- src/app/components/developer-card/developer-card.component.html -->
+
+<div class="card">
+
+  <div class="card-avatar">
+    <span>{{ developer.avatarInitials }}</span>
+  </div>
+
+  <h2 class="card-name">{{ developer.name }}</h2>
+  <span class="card-role">{{ developer.role }}</span>
+  <p class="card-description">{{ developer.description }}</p>
+
+  <div class="skills">
+    @for (skill of developer.skills; track skill) {
+      <span class="skill-badge">{{ skill }}</span>
+    }
+  </div>
+
+  <div class="card-links">
+    @if (developer.github) {
+      <a [href]="developer.github" target="_blank">🐙 GitHub</a>
+    }
+    @if (developer.linkedin) {
+      <a [href]="developer.linkedin" target="_blank">💼 LinkedIn</a>
+    }
+    @if (developer.email) {
+      <a [href]="'mailto:' + developer.email">✉️ Email</a>
+    }
+  </div>
+
+</div>
