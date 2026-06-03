@@ -1,59 +1,58 @@
 # TeamCardApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.12.
+Mini app de tarjetas de presentación básicas creada con Angular.
 
-## Development server
+## Descripción
 
-To start a local development server, run:
+TeamCardApp es una aplicación pequeña que permite mostrar tarjetas de presentación básicas (nombre, puesto, contacto y enlaces sociales) usando componentes reutilizables. Está pensada como ejemplo o prototipo para aprender a crear componentes visuales y manejar datos simples en Angular.
+
+## Características
+
+- Visualización de tarjetas de presentación con diseño responsivo.
+- Componente reutilizable para cada tarjeta.
+- Estructura sencilla para integrar datos locales o servicios.
+
+## Tecnologías
+
+- Angular
+- TypeScript
+- HTML / CSS
+
+## Instalación y desarrollo
+
+1. Instala dependencias:
+
+```bash
+npm install
+```
+
+2. Ejecuta el servidor de desarrollo:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. Abre `http://localhost:4200/` en tu navegador.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Construir para producción
 
 ```bash
-ng generate component component-name
+ng build --prod
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Los artefactos de compilación se colocarán en la carpeta `dist/`.
 
-```bash
-ng generate --help
-```
+## Tests
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Ejecuta los tests unitarios con:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## Estructura relevante
 
-For end-to-end (e2e) testing, run:
+- `src/app/components/` — componentes reutilizables (por ejemplo, el componente de tarjeta).
+- `src/app/pages/` — páginas de la aplicación (por ejemplo, la página principal donde se listan las tarjetas).
 
-```bash
-ng e2e
-```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
