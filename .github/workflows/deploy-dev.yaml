@@ -1,0 +1,51 @@
+name: Deploy Team Card App
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Instalar Angular CLI
+        run: npm install -g @angular/cli
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Build Angular
+        run: npm run build
+
+      - name: Verificar build generado
+        run: |
+          ls -la dist
+          ls -la dist/team-card-app
+          ls -la dist/team-card-app/browser
+
+      - name: Simular Deploy con rsync
+        run: |
+          echo "$SSH_PRIVATE_KEY" > private_key
+          chmod 600 private_key
+
+          rsync -avz --delete --dry-run \
+          -e "ssh -i private_key -o StrictHostKeyChecking=no -p $PORT" \
+          dist/team-card-app/browser/ \
+          $USER@$HOST:$REMOTE_PATH
+
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOST: ${{ secrets.HOST }}
+          USER: ${{ secrets.USER }}
+          PORT: ${{ secrets.PORT }}
+          REMOTE_PATH: ${{ secrets.REMOTE_PATH }}
